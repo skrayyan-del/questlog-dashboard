@@ -1,0 +1,412 @@
+/* App.css - The Master Stylesheet */
+
+:root {
+  /* The Discord / Steam Palette */
+  --bg-color: #1e2124;    /* Deep, soft slate gray */
+  --card-bg: #282b30;     /* Slightly lighter gray for elevation */
+  --text-main: #f2f3f5;   /* Crisp, soft white */
+  --text-muted: #949ba4;  /* Easy-reading gray */
+  --accent-color: #5865F2; /* The iconic "Blurple" */
+  --accent-hover: #4752c4;
+  --success: #23a559;
+  --danger: #da373c;
+  --warning: #f0b232;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Removed the harsh spotlight, keeping it flat and clean like Discord */
+}
+
+/* Overrides to give headers and logos a premium Blurple/Cyan gradient */
+.header h1, .nav-logo {
+  background: linear-gradient(to right, #5865F2, #00d2ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Removed the aggressive neon shadow */
+}
+
+/* Softens the borders to match the new cozy depth */
+.game-card, .log-form, .search-container, .modal-content {
+  border: 1px solid #1e2124;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Soft drop shadow */
+}
+
+/* --- THE LIVING BACKGROUND --- */
+.living-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15; /* Keeps it subtle so text is readable */
+  z-index: -1;
+  pointer-events: none;
+  transition: background-image 0.8s ease-in-out; /* The cinematic fade */
+}
+
+/* Inputs match the background so they look carved into the cards */
+input, select, textarea {
+  background-color: #1e2124;
+  border: 1px solid #313338;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-color);
+}
+
+/* Makes the layout look sharper and more mechanical */
+.game-card, .log-form, .search-container {
+  border: 1px solid #27272a;
+  border-radius: 6px;
+}
+
+/* Darkens the text inputs to blend with the pitch-black theme */
+input, select, textarea {
+  background-color: #000000;
+  border: 1px solid #3f3f46;
+}
+
+.app-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin: 0;
+  background: linear-gradient(to right, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Form Styling */
+.log-form {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.input-group {
+  display: flex;
+  gap: 15px;
+}
+
+.input-group input {
+  flex: 1;
+}
+
+input, select, textarea {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-color);
+}
+
+/* Button Styling */
+button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-size: 1rem;
+}
+
+.btn-save {
+  background-color: var(--accent-color);
+  color: white;
+  width: 100%;
+}
+
+.btn-save:hover { background-color: var(--accent-hover); }
+
+.btn-update {
+  background-color: var(--success);
+  color: white;
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover { background-color: #334155; }
+
+/* Game Cards */
+.games-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.game-card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-color);
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.rating-badge {
+  background-color: #0f172a;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: var(--warning);
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.status-currently-playing { background-color: rgba(99, 102, 241, 0.2); color: #818cf8; }
+.status-completed { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+.status-dropped { background-color: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.review-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-edit, .btn-delete {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.btn-edit { background-color: #334155; color: white; }
+.btn-edit:hover { background-color: #475569; }
+
+.btn-delete { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+.btn-delete:hover { background-color: var(--danger); color: white; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px dashed #334155;
+}
+/* --- NEW STYLES: Navbar & Search --- */
+
+.global-nav {
+  background-color: var(--card-bg);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(to right, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-link:hover { color: white; }
+
+.main-content {
+  min-height: calc(100vh - 70px);
+}
+
+.search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: var(--card-bg);
+  padding: 15px 20px;
+  border-radius: 12px;
+}
+
+.search-container h2 { margin: 0; }
+
+.search-bar {
+  width: 300px;
+  border-radius: 20px;
+  padding: 10px 20px;
+  background-color: #0f172a;
+}
+
+/* --- QUICK VIEW MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 1px solid #27272a;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  position: relative;
+  height: 300px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background-color: var(--danger);
+}
+
+.modal-body {
+  padding: 30px;
+}
+
+/* --- HORIZONTAL SCROLLING ROWS (NETFLIX STYLE) --- */
+.genre-section {
+  margin-bottom: 40px;
+}
+
+.genre-title {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: white;
+  border-left: 4px solid var(--accent-color);
+  padding-left: 10px;
+}
+
+.genre-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  /* This makes the scrolling smooth and snap into place */
+  scroll-snap-type: x mandatory;
+}
+
+/* Customizing the horizontal scrollbar so it looks sleek */
+.genre-row::-webkit-scrollbar {
+  height: 8px;
+}
+.genre-row::-webkit-scrollbar-thumb {
+  background-color: #3f3f46;
+  border-radius: 4px;
+}
+.genre-row::-webkit-scrollbar-track {
+  background-color: #18181b;
+}
+
+/* Forces the cards to stay a specific width so they form a row */
+.carousel-card {
+  flex: 0 0 280px; 
+  scroll-snap-align: start;
+}

@@ -105,7 +105,7 @@ function Home() {
   const addToLibrary = async (game) => {
     const newLog = { gameTitle: game.name, rating: 5, status: 'Currently Playing', reviewText: 'Added from Discovery!' };
     try {
-      const response = await fetch('http://localhost:5000/api/logs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newLog) });
+      const response = await fetch('https://questlog-backend-xk7u.onrender.com/api/logs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newLog) });
       if (response.ok) { alert(`🎉 ${game.name} added to Library!`); closeModal(); }
     } catch (error) { console.error('Error', error); }
   };
